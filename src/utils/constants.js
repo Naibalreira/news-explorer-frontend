@@ -1,5 +1,5 @@
 // Chave da News API (https://newsapi.org)
-export const NEWS_API_KEY = "COLOQUE_SUA_CHAVE_AQUI";
+export const NEWS_API_KEY = "77c055a3d1204cebbf1b3fc54eac4567";
 
 // Em desenvolvimento a News API aceita chamadas diretas do localhost.
 // No site publicado, as chamadas passam pelo servidor proxy do TripleTen.
