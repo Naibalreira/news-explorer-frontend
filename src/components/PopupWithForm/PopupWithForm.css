@@ -1,0 +1,228 @@
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.popup_opened {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup__container {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 34px 36px 28px;
+  border-radius: 16px;
+  background-color: var(--color-white);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(16px);
+  transition: transform 0.3s ease;
+}
+
+.popup_opened .popup__container {
+  transform: translateY(0);
+}
+
+.popup__close {
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: url("../../images/close.svg") center / contain no-repeat;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.popup__close:hover {
+  opacity: 0.7;
+}
+
+.popup__close:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.popup__title {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 28px;
+  color: var(--color-text);
+}
+
+.popup__form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+}
+
+.popup__server-error {
+  min-height: 15px;
+  margin-top: 8px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-error);
+  text-align: center;
+}
+
+.popup__submit {
+  height: 64px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 100px;
+  background-color: var(--color-blue);
+  box-shadow: 0 5px 15px rgba(14, 26, 57, 0.2);
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.popup__submit:hover {
+  background-color: var(--color-blue-hover);
+}
+
+.popup__submit:active {
+  background-color: var(--color-blue-active);
+}
+
+.popup__submit:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.popup__submit:disabled {
+  background-color: #e6e8eb;
+  box-shadow: none;
+  color: #b6bcbf;
+  cursor: default;
+}
+
+.popup__footer {
+  margin-top: 16px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.popup__switch {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--color-blue);
+  cursor: pointer;
+}
+
+.popup__switch:hover {
+  text-decoration: underline;
+}
+
+.popup__switch:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.popup__field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.popup__label {
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-blue);
+}
+
+.popup__input {
+  padding: 9px 0 10px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0;
+  font-family: var(--font-label);
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--color-text);
+  transition: border-color 0.3s ease;
+}
+
+.popup__input::placeholder {
+  color: rgba(26, 27, 34, 0.4);
+}
+
+.popup__input:focus {
+  outline: none;
+  border-bottom-color: var(--color-blue);
+}
+
+.popup__input_type_error {
+  border-bottom-color: var(--color-error);
+}
+
+.popup__error {
+  min-height: 15px;
+  margin-top: 3px;
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--color-error);
+}
+
+@media screen and (max-width: 767px) {
+  .popup__close {
+    top: -46px;
+    right: 0;
+  }
+}
+
+@media screen and (max-width: 543px) {
+  .popup {
+    align-items: flex-end;
+    padding: 56px 0 0;
+  }
+
+  .popup__container {
+    max-width: none;
+    min-height: 100%;
+    padding: 16px 16px 28px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .popup__close {
+    top: -40px;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .popup__title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .popup__submit {
+    height: 64px;
+  }
+}

@@ -1,0 +1,39 @@
+@import url("normalize.css");
+@import url("./vendor/fonts.css");
+
+:root {
+  --color-text: #1a1b22;
+  --color-gray: #b6bcbf;
+  --color-gray-dark: #c4c4c4;
+  --color-border: #d1d2d6;
+  --color-background: #f5f6f7;
+  --color-white: #fff;
+  --color-blue: #2f71e5;
+  --color-blue-hover: #347eff;
+  --color-blue-active: #2a65cc;
+  --color-error: #ff0000;
+  --font-main: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-title: "Roboto Slab", Georgia, "Times New Roman", serif;
+  --font-label: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-date: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.page_locked {
+  overflow: hidden;
+}
