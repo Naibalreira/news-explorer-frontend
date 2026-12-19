@@ -16,8 +16,7 @@ function About() {
         <p className="about__text">
           Sou Naiara Sousa Soares, formada em Arquitetura e Urbanismo e com seis
           anos de experiência em gestão de frotas. Hoje estou em transição para
-          a área de tecnologia: estudo desenvolvimento web na TripleTen e
-          Inteligência Artificial na FIAP.
+          a área de tecnologia e estudo desenvolvimento web na TripleTen.
         </p>
         <p className="about__text">
           Neste curso aprendi HTML, CSS, JavaScript, React, Node.js, Express e

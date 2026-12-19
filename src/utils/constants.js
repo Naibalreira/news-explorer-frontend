@@ -22,5 +22,5 @@ export const STORAGE_KEYS = {
 };
 
 export const GITHUB_URL = "https://github.com/Naibalreira";
-export const LINKEDIN_URL = "https://www.linkedin.com/";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/naiara-soares-60a165330/";
 export const TRIPLETEN_URL = "https://tripleten.com/";
