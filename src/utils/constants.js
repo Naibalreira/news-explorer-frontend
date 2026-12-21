@@ -7,6 +7,11 @@ export const NEWS_API_BASE_URL = import.meta.env.PROD
   ? "https://news-api-proxy.up.railway.app/news/v2"
   : "https://newsapi.org/v2";
 
+// API própria (back-end do projeto). No computador, roda na porta 3001.
+export const MAIN_API_URL = import.meta.env.PROD
+  ? "https://news-explorer-api-nai.onrender.com"
+  : "http://localhost:3001";
+
 export const NEWS_PAGE_SIZE = 100;
 export const SEARCH_PERIOD_DAYS = 7;
 export const CARDS_PER_PAGE = 3;
@@ -16,9 +21,7 @@ export const SEARCH_ERROR_MESSAGE =
 
 export const STORAGE_KEYS = {
   SEARCH: "news-explorer:last-search",
-  USERS: "news-explorer:users",
   TOKEN: "news-explorer:token",
-  SAVED: "news-explorer:saved-articles",
 };
 
 export const GITHUB_URL = "https://github.com/Naibalreira";

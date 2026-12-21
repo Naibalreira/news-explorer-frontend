@@ -14,13 +14,14 @@ Aplicativo em React para buscar notícias de qualquer tema na [News API](https:/
 - Usuário logado pode salvar artigos (ícone de marcador fica azul) e ver todos em **Artigos salvos** (`/saved-news`), com contagem e lista de palavras-chave. Na página de salvos o artigo pode ser removido.
 - Layout responsivo de 320px até 1440px+, com menu sanduíche no celular.
 
-> **Observação sobre esta fase:** como o back-end é feito na etapa seguinte do projeto, o cadastro, o login e os artigos salvos são simulados no armazenamento local do navegador (`src/utils/mainApi.js`). As funções devolvem promessas no mesmo formato de uma API real, então depois é só trocar por chamadas `fetch` ao servidor.
+O cadastro, o login e os artigos salvos usam a API própria do projeto ([news-explorer-backend](https://github.com/Naibalreira/news-explorer-backend)), publicada em https://news-explorer-api-nai.onrender.com. Depois do login, o JWT fica guardado no `localStorage` e é enviado nas rotas protegidas.
 
 ## Tecnologias
 
 - React 19 + Vite
 - React Router (rotas `/` e `/saved-news`, rota protegida)
 - Context API (`CurrentUserContext`) e hook personalizado `useFormWithValidation`
+- Rota protegida (`ProtectedRoute`): quem não está logado e abre `/saved-news` volta para o início com a janela de login aberta
 - CSS puro com metodologia BEM, Flexbox, Grid e media queries
 - Fontes locais com `@font-face` (Roboto, Roboto Slab, Inter, Source Sans 3) e normalize.css
 - `fetch` para as requisições à News API (sem bibliotecas extras)
@@ -33,7 +34,7 @@ src/
   contexts/     CurrentUserContext
   hooks/        useFormWithValidation
   images/       imagens e ícones SVG
-  utils/        constants.js, newsApi.js, mainApi.js, storage.js, formatDate.js
+  utils/        constants.js, newsApi.js, MainApi.js, storage.js, formatDate.js
   vendor/       fontes e fonts.css
 ```
 

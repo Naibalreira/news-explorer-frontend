@@ -13,16 +13,21 @@ import SuccessModal from "../SuccessModal/SuccessModal.jsx";
 import ProtectedRoute from "../ProtectedRoute/ProtectedRoute.jsx";
 import CurrentUserContext from "../../contexts/CurrentUserContext.js";
 import { searchNews } from "../../utils/newsApi.js";
-import * as mainApi from "../../utils/mainApi.js";
-import { readStorage, writeStorage } from "../../utils/storage.js";
+import * as mainApi from "../../utils/MainApi.js";
+import {
+  readStorage,
+  removeStorage,
+  writeStorage,
+} from "../../utils/storage.js";
 import {
   SEARCH_ERROR_MESSAGE,
   STORAGE_KEYS,
 } from "../../utils/constants.js";
 
 function App() {
+  // o usuário é a única fonte de verdade: logado = existe um usuário com _id
   const [currentUser, setCurrentUser] = useState({});
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const isLoggedIn = Boolean(currentUser._id);
   const [isCheckingToken, setIsCheckingToken] = useState(true);
   const [activeModal, setActiveModal] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,21 +44,32 @@ function App() {
   const [searchError, setSearchError] = useState("");
   const [savedArticles, setSavedArticles] = useState([]);
 
-  // verifica se já existe um usuário logado ao abrir o aplicativo
-  useEffect(() => {
-    mainApi
-      .getCurrentUser()
-      .then((user) => {
+  // carrega o usuário e os artigos salvos a partir de um token válido
+  const loadUserData = useCallback(
+    (token) =>
+      Promise.all([
+        mainApi.getUserInfo(token),
+        mainApi.getSavedArticles(token),
+      ]).then(([user, articles]) => {
         setCurrentUser(user);
-        setIsLoggedIn(true);
-        return mainApi.getSavedArticles(user._id);
-      })
-      .then(setSavedArticles)
-      .catch(() => {
-        setIsLoggedIn(false);
-      })
+        setSavedArticles(articles);
+      }),
+    []
+  );
+
+  // ao abrir o aplicativo, confere se há um token salvo no navegador
+  useEffect(() => {
+    const token = readStorage(STORAGE_KEYS.TOKEN, null);
+
+    if (!token) {
+      setIsCheckingToken(false);
+      return;
+    }
+
+    loadUserData(token)
+      .catch(() => removeStorage(STORAGE_KEYS.TOKEN))
       .finally(() => setIsCheckingToken(false));
-  }, []);
+  }, [loadUserData]);
 
   const closeModal = useCallback(() => {
     setActiveModal("");
@@ -100,23 +116,23 @@ function App() {
 
     mainApi
       .authorize(data)
-      .then(() => mainApi.getCurrentUser())
-      .then((user) => {
-        setCurrentUser(user);
-        setIsLoggedIn(true);
-        closeModal();
-        return mainApi.getSavedArticles(user._id);
+      .then(({ token }) => {
+        writeStorage(STORAGE_KEYS.TOKEN, token);
+        return loadUserData(token);
       })
-      .then(setSavedArticles)
+      .then(closeModal)
       .catch((err) => setFormError(err.message))
       .finally(() => setIsSubmitting(false));
   }
 
   function handleLogout() {
-    mainApi.logout();
-    setIsLoggedIn(false);
+    removeStorage(STORAGE_KEYS.TOKEN);
     setCurrentUser({});
     setSavedArticles([]);
+  }
+
+  function getToken() {
+    return readStorage(STORAGE_KEYS.TOKEN, null);
   }
 
   function findSaved(article) {
@@ -132,14 +148,14 @@ function App() {
     }
 
     mainApi
-      .saveArticle(article, search.keyword, currentUser._id)
+      .saveArticle(article, search.keyword, getToken())
       .then((newArticle) => setSavedArticles((prev) => [newArticle, ...prev]))
       .catch((err) => console.error(err));
   }
 
   function handleDelete(savedArticle) {
     mainApi
-      .deleteArticle(savedArticle._id)
+      .deleteArticle(savedArticle._id, getToken())
       .then(() =>
         setSavedArticles((prev) =>
           prev.filter((item) => item._id !== savedArticle._id)
