@@ -1,0 +1,22 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 576px;
+  background-color: #2d3a3d;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url("../../images/hero-background.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+@media screen and (max-width: 767px) {
+  .hero {
+    min-height: 400px;
+  }
+}
+
+@media screen and (max-width: 543px) {
+  .hero {
+    min-height: 536px;
+  }
+}

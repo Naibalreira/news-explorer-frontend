@@ -1,0 +1,8 @@
+.saved-news {
+  flex: 1;
+  background-color: var(--color-background);
+}
+
+.saved-news__results {
+  background-color: var(--color-background);
+}

@@ -1,0 +1,212 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.navigation__menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 100%;
+}
+
+.navigation__list {
+  display: flex;
+  gap: 40px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation__item {
+  display: flex;
+}
+
+.navigation__link {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--color-white);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.navigation_theme_light .navigation__link {
+  color: var(--color-text);
+}
+
+.navigation__link:hover {
+  opacity: 0.7;
+}
+
+.navigation__link:focus-visible,
+.navigation__button:focus-visible,
+.navigation__burger:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.navigation__link_active {
+  border-bottom-color: var(--color-white);
+}
+
+.navigation_theme_light .navigation__link_active {
+  border-bottom-color: var(--color-text);
+}
+
+.navigation__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 152px;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--color-white);
+  border-radius: 100px;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navigation__button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navigation_theme_light .navigation__button {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.navigation_theme_light .navigation__button:hover {
+  background-color: rgba(26, 27, 34, 0.05);
+}
+
+.navigation__user {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navigation__logout-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.navigation__burger,
+.navigation__overlay {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .navigation__menu,
+  .navigation__list {
+    gap: 16px;
+  }
+
+  .navigation__link {
+    font-size: 16px;
+  }
+
+  .navigation__button {
+    min-width: 98px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 543px) {
+  .navigation__burger {
+    display: block;
+    position: relative;
+    z-index: 4;
+    width: 24px;
+    height: 24px;
+    margin: auto 0;
+    padding: 0;
+    border: none;
+    background: url("../../images/menu-white.svg") center / contain no-repeat;
+    cursor: pointer;
+  }
+
+  .navigation_theme_light .navigation__burger {
+    background-image: url("../../images/menu-black.svg");
+  }
+
+  .navigation_opened .navigation__burger {
+    background-image: url("../../images/menu-close-white.svg");
+  }
+
+  .navigation_hidden .navigation__burger {
+    visibility: hidden;
+  }
+
+  .navigation__menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    height: auto;
+    padding: 72px 16px 24px;
+    border-radius: 0 0 16px 16px;
+    background-color: #1a1b22;
+    transform: translateY(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .navigation_opened .navigation__menu {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .navigation__list {
+    flex-direction: column;
+    gap: 22px;
+    border-top: 1px solid rgba(196, 196, 196, 0.3);
+    padding-top: 16px;
+  }
+
+  .navigation__link,
+  .navigation_theme_light .navigation__link {
+    border: none;
+    font-size: 18px;
+    color: var(--color-white);
+  }
+
+  .navigation__button,
+  .navigation_theme_light .navigation__button {
+    width: 100%;
+    height: 56px;
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+
+  .navigation_opened .navigation__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
